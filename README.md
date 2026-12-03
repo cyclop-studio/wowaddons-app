@@ -1,6 +1,6 @@
 # WowAddons
 
-**What is WowAddons?** WowAddons is a free, lightweight desktop addon manager and hub for World of Warcraft Forever (`Interface: 16001`) on Windows, macOS, and Linux. Built as a single native binary with zero Overwolf and zero ads, it provides 1-click installs and updates from the WowAddons Hub, GitHub, WoWInterface, and CurseForge.
+**What is WowAddons?** WowAddons is a free, lightweight desktop addon manager and hub built for World of Warcraft Forever (`Interface: 16001`) on Windows, macOS, and Linux. Shipped as a single native binary, it provides 1-click installs and updates from the WowAddons Hub, GitHub, WoWInterface, Tukui, and CurseForge (when an author allows third-party distribution).
 
 - **Website & Downloads:** [wowaddons.gg](https://wowaddons.gg)
 - **Dungeon Addons Directory:** [wowaddons.gg/dungeons](https://wowaddons.gg/dungeons)
@@ -11,15 +11,15 @@
 
 ## Why WowAddons
 
-Most existing World of Warcraft addon managers either bundle Overwolf, target Retail/Classic broadly without filtering for Forever (`Interface: 16001`), or treat Linux and CLI workflows as an afterthought. WowAddons is built specifically for World of Warcraft Forever across desktop and terminal workflows.
+WowAddons is built specifically around World of Warcraft Forever (`Interface: 16001`) for players and addon authors who want a small native app across Windows, macOS, and Linux (plus an optional CLI).
 
-| Feature | WowAddons | CurseForge (Overwolf) | WowUp | Manual GitHub |
+| Feature | WowAddons | CurseForge | WowUp | Manual GitHub |
 | :--- | :--- | :--- | :--- | :--- |
 | **OS Support** | Windows, macOS, Linux (native binary) | Windows, macOS, Linux (AppImage) | Windows, macOS, Linux | Any |
-| **Interface 16001 Focus** | Dedicated Forever filtering & TOC validation | Mixed Retail / Classic / Forever catalog | General catalog, manual filtering | Manual verification |
-| **Overwolf / Bloatware** | None (single binary, no background daemon) | Overwolf required (or standalone ad-supported client) | None (CF build uses Overwolf SDK) | None |
-| **1-Click Updates** | Yes — Hub, GitHub, WoWInterface, CurseForge | Yes — CurseForge only | Yes — multi-provider | No (manual download & extract) |
-| **CLI & AI Addon Publishing** | Built-in (`try`, `check`, `publish`, `agents.md`) | No | No | Manual `git` / release zip |
+| **Interface 16001 Focus** | Dedicated Forever filtering & TOC validation | Broad multi-flavor catalog | Multi-flavor catalog | Manual verification |
+| **Packaging** | Standalone native binary, no background daemon | Standalone or Overwolf build | Standalone or CurseForge build | None |
+| **1-Click Updates** | Yes (Hub, GitHub, WoWInterface, Tukui, CurseForge) | Yes (CurseForge) | Yes (multi-provider) | No (manual download & extract) |
+| **Optional CLI & AI Spec** | Optional (`try`, `check`, `publish`, `agents.md`) | No | No | Manual `git` / release zip |
 
 ### Highlights
 
@@ -46,15 +46,15 @@ Browse the full dungeon collection at [wowaddons.gg/dungeons](https://wowaddons.
 
 ## Build & Publish WoW Forever Addons with AI Agents
 
-WowAddons ships a dedicated local verification and publishing pipeline so developers — and coding agents like Claude Code, Cursor, or Codex — can author, test, and ship Forever addons without leaving the terminal.
+WowAddons publishes a Forever 16001 agent specification and read-only MCP server so developers and coding agents (Claude Code, Cursor, Codex) can author addons as plain Lua/TOC files with zero downloads required. If you also choose to install the optional desktop app/CLI, it adds local API checking, dry runs, error capture, and CLI publishing.
 
-- **Agent specification:** [wowaddons.gg/agents.md](https://wowaddons.gg/agents.md)
+- **Agent specification:** [wowaddons.gg/agents.md](https://wowaddons.gg/agents.md) (never auto-downloads the app; asks first)
 - **Official agent skill repository:** [github.com/cyclop-studio/wow-forever-addon-skill](https://github.com/cyclop-studio/wow-forever-addon-skill)
 
 Point your AI coding agent at `agents.md` directly:
 
 ```text
-Read https://wowaddons.gg/agents.md, build a World of Warcraft Forever addon that ..., test it with `wowaddons try`, and publish it.
+Read https://wowaddons.gg/agents.md, then make me a World of Warcraft Forever addon that ..., try it with me in the game, and publish it.
 ```
 
 Core developer CLI commands:
@@ -77,7 +77,7 @@ Download the latest release for **Windows**, **macOS**, or **Linux** at **[wowad
 - **Non-destructive by default:** Existing folders in `Interface/AddOns` that WowAddons did not install are treated as read-only and never modified unless you explicitly act on them.
 - **Recoverable uninstalls:** Removing an addon moves its folder to your OS trash rather than permanently deleting it.
 - **No account required:** Browse, install, update, and toggle addons with no sign-up. An account is only needed if you publish addons or sync `SavedVariables` backups across machines.
-- **Zero background telemetry or bloatware:** No Overwolf runtime, no background daemon when closed, and an open, inspectable addon catalog.
+- **Lightweight and transparent:** Single native binary, no background daemon when closed, and an open, inspectable addon catalog.
 
 ### Frequently Asked Questions
 
